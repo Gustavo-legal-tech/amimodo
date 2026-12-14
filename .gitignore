@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+.DS_Store
+node_modules/
+dist/
+*.sqlite
+datos/anilist-crudo.json
+datos/catalogo.json
+datos/plataformas-tmdb.json
+!.env.example

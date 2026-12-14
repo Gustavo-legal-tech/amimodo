@@ -1,0 +1,6 @@
+{
+  "nota": "Ids de AniList de partes que empiezan una serie propia aunque AniList las encadene con la anterior. El usuario puede volver a unirlas o separar otras desde la app.",
+  "cortes": [
+    { "id": 97938, "titulo": "Boruto: Naruto Next Generations", "motivo": "Gustavo: Boruto es otra serie, no la califica junto a Naruto" }
+  ]
+}

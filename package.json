@@ -1,0 +1,33 @@
+{
+  "name": "anime",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "catalogo": "node scripts/descargar-anilist.mjs && node scripts/agrupar.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "plataformas": "node scripts/plataformas-tmdb.mjs",
+    "novedades": "node scripts/novedades.mjs",
+    "predev": "test -f datos/catalogo.json || npm run catalogo; test -f datos/plataformas-tmdb.json || echo '{\"generado\":null,\"series\":{}}' > datos/plataformas-tmdb.json",
+    "prebuild": "test -f datos/catalogo.json || npm run catalogo; test -f datos/plataformas-tmdb.json || echo '{\"generado\":null,\"series\":{}}' > datos/plataformas-tmdb.json",
+    "publicar": "./scripts/publicar.sh"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@supabase/supabase-js": "^2.120.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+[
+  { "anilist": "Action", "es": "Acción" },
+  { "anilist": "Adventure", "es": "Aventura" },
+  { "anilist": "Comedy", "es": "Comedia" },
+  { "anilist": "Drama", "es": "Drama" },
+  { "anilist": "Ecchi", "es": "Ecchi" },
+  { "anilist": "Fantasy", "es": "Fantasía" },
+  { "anilist": "Hentai", "es": "Hentai" },
+  { "anilist": "Horror", "es": "Terror" },
+  { "anilist": "Mahou Shoujo", "es": "Chicas mágicas" },
+  { "anilist": "Mecha", "es": "Mecha" },
+  { "anilist": "Music", "es": "Música" },
+  { "anilist": "Mystery", "es": "Misterio" },
+  { "anilist": "Psychological", "es": "Psicológico" },
+  { "anilist": "Romance", "es": "Romance" },
+  { "anilist": "Sci-Fi", "es": "Ciencia ficción" },
+  { "anilist": "Slice of Life", "es": "Recuentos de la vida" },
+  { "anilist": "Sports", "es": "Deportes" },
+  { "anilist": "Supernatural", "es": "Sobrenatural" },
+  { "anilist": "Thriller", "es": "Suspenso" }
+]
