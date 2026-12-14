@@ -52,6 +52,7 @@ export default function App() {
   const [abiertaId, setAbiertaId] = useState<number | null>(null);
   const [agregando, setAgregando] = useState(false);
   const [compartiendo, setCompartiendo] = useState(false);
+  const [panelAbierto, setPanelAbierto] = useState(false); // filtros en el teléfono
 
   const cargarCatalogo = useCallback(
     () =>
@@ -192,6 +193,7 @@ export default function App() {
   }
 
   const archivo = useRef<HTMLInputElement>(null);
+  const filtrosActivos = [filtro !== "todos", !!categoria, !!notaMin, !!plataforma, orden !== "popularidad"].filter(Boolean).length;
   const chip = (f: Filtro, texto: string, clase: string) => (
     <button key={f} className={"contador " + clase + (filtro === f ? " activo" : "")} onClick={() => setFiltro(filtro === f ? "todos" : f)}>
       {texto}: <b>{cuenta[f] ?? 0}</b>
@@ -201,11 +203,16 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>
-          Amimodo {import.meta.env.DEV && <button className="boton-agregar" onClick={() => setAgregando(true)}>+ Agregar anime</button>}
-          <button className="boton-agregar" onClick={() => setCompartiendo(true)}>↗ Compartir mi lista</button>
-          <Cuenta sesion={nube.sesion} estado={nube.estado} />
-        </h1>
+        <div className="barra-top">
+          <h1>Amimodo</h1>
+          <span className="acciones-top">
+            {import.meta.env.DEV && (
+              <button className="boton-agregar" onClick={() => setAgregando(true)} title="Agregar anime">+<span className="largo"> Agregar anime</span></button>
+            )}
+            <button className="boton-agregar" onClick={() => setCompartiendo(true)} title="Compartir mi lista">↗<span className="largo"> Compartir mi lista</span></button>
+            <Cuenta sesion={nube.sesion} estado={nube.estado} />
+          </span>
+        </div>
         <p className="contadores">
           {ESTADOS.map(({ e, texto, icono }) => chip(e, `${icono} ${texto}`, e))}
           {chip("sin", "No visto", "sin")}
@@ -214,9 +221,15 @@ export default function App() {
           </button>
           {cuenta.nuevos > 0 && chip("nuevos", "🆕 Nuevos", "nuevos")}
         </p>
+        <div className="buscar-fila">
+          <input type="search" placeholder="Buscar (inglés, japonés o español)…" value={texto} onChange={(e) => setTexto(e.target.value)} />
+          <button className={"boton-filtros" + (panelAbierto ? " activo" : "")} onClick={() => setPanelAbierto(!panelAbierto)}>
+            ☰ Filtros{filtrosActivos ? ` (${filtrosActivos})` : ""}
+          </button>
+        </div>
+        <div className={"panel" + (panelAbierto ? " abierto" : "")}>
         {resumenVisto && <p className="desglose">📊 {resumenVisto}</p>}
         <div className="filtros">
-          <input type="search" placeholder="Buscar (inglés, japonés o español)…" value={texto} onChange={(e) => setTexto(e.target.value)} />
           <select value={filtro} onChange={(e) => setFiltro(e.target.value as Filtro)} aria-label="Estado">
             <option value="todos">Todos</option>
             <option value="marcados">Mi lista (marcados)</option>
@@ -245,7 +258,7 @@ export default function App() {
         </div>
         <p className="info">
           {catalogo ? `${lista.length} de ${series.length} series` : "Cargando…"}
-          {" · doble clic en una tarjeta para ver temporadas y calificar"}
+          <span className="largo">{" · doble clic en una tarjeta para ver temporadas y calificar"}</span>
           {orden === "manual" && " · arrastra por ⠿ para ordenar"}
           <span className="respaldo">
             <button onClick={() => exportar(datos)}>Guardar respaldo</button>
@@ -269,6 +282,7 @@ export default function App() {
             />
           </span>
         </p>
+        </div>
       </header>
 
       {error && <p className="error">{error}</p>}

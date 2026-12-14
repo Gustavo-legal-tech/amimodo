@@ -67,7 +67,7 @@ export function Cuenta(props: { sesion: Session | null; estado: EstadoNube }) {
   return (
     <>
       <button className={"boton-agregar nube " + props.estado} onClick={() => setAbierto(true)} title={props.sesion?.user.email ?? "Sincroniza tu lista entre el computador y el teléfono"}>
-        {TEXTO[props.estado]}
+        ☁<span className="largo">{TEXTO[props.estado].replace("☁", "")}</span>
       </button>
       {abierto && (
         <div className="fondo" onClick={() => setAbierto(false)}>

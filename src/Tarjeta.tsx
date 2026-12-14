@@ -99,6 +99,7 @@ export function Tarjeta(props: {
       style={props.estilo}
       className={"tarjeta" + (props.estado ? " marcada " + props.estado : "")}
       onDoubleClick={props.onAbrir}
+      onClick={() => matchMedia("(pointer: coarse)").matches && props.onAbrir()} // en el teléfono basta un toque
       title="Doble clic: detalle y temporadas"
     >
       <div className="portada" style={{ background: s.color ?? "#333" }}>

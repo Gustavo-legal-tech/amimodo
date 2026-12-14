@@ -12,14 +12,20 @@ a { color: var(--viendo); }
 
 header { position: sticky; top: 0; z-index: 10; background: rgba(18,19,26,.95); backdrop-filter: blur(8px);
   padding: 12px 16px 8px; border-bottom: 1px solid var(--borde); }
-h1 { margin: 0 0 6px; font-size: 1.3rem; }
+h1 { margin: 0; font-size: 1.3rem; }
+.barra-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.acciones-top { display: flex; gap: 6px; flex-wrap: wrap; }
+.acciones-top .boton-agregar { margin-left: 0; }
+.buscar-fila { display: flex; gap: 8px; margin-bottom: 8px; }
+.buscar-fila input { flex: 1; background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 7px 10px; }
+.boton-filtros { display: none; background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 10px; white-space: nowrap; }
+.boton-filtros.activo { border-color: #7d6fd6; }
 .contadores { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .contador { background: var(--panel); border: 1px solid var(--borde); border-radius: 99px; padding: 3px 10px; font-size: .85rem; cursor: pointer; }
 .contador.activo { border-color: currentColor; }
 .contador.visto { color: var(--visto); } .contador.viendo { color: var(--viendo); }
 .contador.quiero { color: var(--quiero); } .contador.sin { color: var(--suave); } .contador.nuevos { color: #ff8fd0; }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
-.filtros input { flex: 1 1 240px; }
 .filtros input, .filtros select { background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 7px 10px; }
 .info { margin: 8px 0 0; color: var(--suave); font-size: .85rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .respaldo { margin-left: auto; display: flex; gap: 6px; }
@@ -71,10 +77,46 @@ h1 { margin: 0 0 6px; font-size: 1.3rem; }
 .sinopsis { white-space: pre-line; line-height: 1.5; color: #cfd0dc; margin: 0; }
 .centinela { height: 1px; }
 
-@media (max-width: 560px) {
-  .grilla { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; padding: 10px; }
-  .detalle-cabeza { flex-direction: column; }
+@media (max-width: 640px) {
+  header { padding: 8px 10px 6px; }
+  h1 { font-size: 1.1rem; }
+  .largo { display: none; }
+  .acciones-top { margin-left: auto; flex-wrap: nowrap; }
+  .acciones-top .boton-agregar, .nube { padding: 4px 10px; font-size: 1rem; }
+  /* contadores en una sola fila que se desliza */
+  .contadores { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 6px; scrollbar-width: none; }
+  .contadores::-webkit-scrollbar { display: none; }
+  .contador { white-space: nowrap; font-size: .78rem; padding: 2px 8px; }
+  .buscar-fila { margin-bottom: 0; }
+  .buscar-fila input { font-size: 16px; padding: 6px 8px; } /* 16px evita el zoom automático de iPhone */
+  .boton-filtros { display: block; }
+  /* filtros escondidos hasta tocar «Filtros» */
+  .panel { display: none; padding-top: 8px; }
+  .panel.abierto { display: block; }
+  .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .filtros select { font-size: 14px; padding: 6px; min-width: 0; }
+  .info { font-size: .78rem; }
   .respaldo { margin-left: 0; }
+  .desglose { font-size: .78rem; }
+  /* tarjetas de a 3 */
+  .grilla { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px; }
+  .cuerpo { padding: 5px 6px 7px; gap: 2px; }
+  .cuerpo h3 { font-size: .78rem; }
+  .meta { font-size: .66rem; }
+  .generos, .plataformas, .razon { display: none; }
+  .avance { font-size: .64rem; }
+  .estados.chico .estado { padding: 1px 4px; font-size: .75rem; }
+  .acciones { gap: 3px; padding-top: 4px; }
+  .nota-anilist { display: none; }
+  .mi-nota, .nuevo { font-size: .7rem; padding: 0 5px; }
+  /* fichas y ventanas a pantalla completa */
+  .fondo { padding: 0; }
+  .detalle { border-radius: 0; min-height: 100%; padding: 14px 12px; }
+  .detalle-cabeza { flex-direction: column; }
+  .detalle-cabeza img { width: 110px; }
+  .aspecto-nombre { width: 100%; }
+  .puntos button { width: 26px; height: 28px; }
+  .parte-fila { flex-direction: column; align-items: flex-start; }
 }
 
 
