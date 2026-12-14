@@ -1,0 +1,28 @@
+{
+  "name": "Amimodo",
+  "short_name": "Amimodo",
+  "description": "Mi registro de anime: lo que vi, lo que quiero ver y mis notas.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#12131a",
+  "theme_color": "#12131a",
+  "icons": [
+    {
+      "src": "./icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "scope": "./"
+}
