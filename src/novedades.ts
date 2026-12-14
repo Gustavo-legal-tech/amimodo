@@ -1,7 +1,7 @@
 import nov from "../datos/novedades.json";
 import type { Serie } from "./tipos";
 
-export interface Novedad { fecha: string; motivo: string; titulo?: string; resumen?: string }
+export interface Novedad { fecha: string; motivo: string; titulo?: string; sinopsisEs?: string; traduccion?: string }
 const ANIMES = (nov as { animes: Record<string, Novedad> }).animes;
 const DIAS = 60;
 

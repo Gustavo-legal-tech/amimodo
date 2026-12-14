@@ -14,7 +14,7 @@ En el teléfono: ábrela y usa «Agregar a pantalla de inicio».
 - Notas de 1 a 10 por aspecto; filtros y orden por nota, género, plataforma, año.
 - Recomendados: lo que no has visto, con buena nota y disponible en Chile, primero lo parecido a lo que calificaste alto.
 - Desglose de lo visto (temporadas, películas, episodios) y lista para compartir (página HTML o texto).
-- Novedades con hype cada día, sin IA: según seguidores, nota y nuevas temporadas en AniList.
+- Novedades con hype una vez al mes: se eligen sin IA (seguidores, nota y nuevas temporadas en AniList); la IA solo traduce sus sinopsis.
 
 ## Tenerla en tu computador
 Necesitas [Node.js](https://nodejs.org) 22 o superior.
@@ -41,6 +41,6 @@ Datos de AniList y TMDB (datos de disponibilidad de JustWatch). Hecha por Gustav
 
 ### Notas para el dueño (repositorio privado `anime`)
 El catálogo (`datos/catalogo.json`) no va a git: se arma en local. Sí van `datos/ids.json` (el catálogo solo crece) y
-`datos/novedades.json`. Tarea diaria del Mac: `scripts/diario.sh` (launchd `cl.gustavo.anime-diario`, 10:00; registro en
-`~/Library/Logs/anime-diario.log`): novedades, los domingos catálogo y TMDB, y `scripts/publicar.sh`, que deja la app
+`datos/novedades.json`. Tarea mensual del Mac: `scripts/mensual.sh` (launchd `cl.gustavo.amimodo-mensual`, día 1 a las 10:00; registro en
+`~/Library/Logs/amimodo-mensual.log`): catálogo, TMDB, novedades, traducción de sinopsis con Gemini Hydrogen y `scripts/publicar.sh`, que deja la app
 en la rama `gh-pages` y una copia limpia del código en `main` del repositorio público `amimodo`.

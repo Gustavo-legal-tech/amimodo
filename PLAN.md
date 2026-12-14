@@ -26,7 +26,7 @@ Una app para llevar el catastro de todos los animes de mi vida:
 
 ## Decisiones (13-12-2026, con Gustavo)
 - **Tecnología:** Vite + React + TypeScript. Mi lista vive en el navegador (`localStorage`) y, si inicio sesión, se **sincroniza con Supabase** (14-12-2026): tabla `public.amimodo_lista` en el proyecto de Supabase que ya existía (compartido con la app de estudio; no se tocan sus tablas), una fila JSON por usuario, RLS solo dueño, gana el cambio más reciente y la primera vez pregunta. Claves en `.env` (ver `.env.example`). Ícono y manifiesto para agregarla a la pantalla de inicio del teléfono.
-- **Publicación (14-12-2026):** GitHub Pages en el repositorio público `Gustavo-legal-tech/amimodo` (rama `gh-pages` = app armada, `main` = copia limpia del código para que otros la usen). Este repositorio (`anime`) sigue privado. La versión publicada no permite crear cuentas en mi Supabase; «+ Agregar anime» solo en local. `scripts/publicar.sh` corre en la tarea diaria.
+- **Publicación (14-12-2026):** GitHub Pages en el repositorio público `Gustavo-legal-tech/amimodo` (rama `gh-pages` = app armada, `main` = copia limpia del código para que otros la usen). Este repositorio (`anime`) sigue privado. La versión publicada no permite crear cuentas en mi Supabase; «+ Agregar anime» solo en local. `scripts/publicar.sh` corre en la tarea mensual.
 - **Carátulas obligatorias:** la lista es una cuadrícula de portadas.
 - **Temporadas agrupadas por serie** (SEQUEL/PREQUEL de AniList). Doble clic en la tarjeta (o el botón «▾ temporadas») abre el detalle con cada temporada, que se marca y califica por separado.
 - **Separar series:** en la ficha, «✂ Separar» deja una temporada y las siguientes como serie aparte, con nota propia; «Volver a unir» lo deshace. Boruto viene separado de Naruto.
@@ -38,7 +38,7 @@ Una app para llevar el catastro de todos los animes de mi vida:
 - **Desglose de lo visto:** total de temporadas, películas y episodios vistos, incluidas las temporadas vistas de series a medias; cada serie a medias muestra «Vistas 2 de 4». También sale en la lista compartida.
 - **Compartir:** botón «↗ Compartir mi lista» que descarga una página HTML con portadas, estados y notas (eligiendo qué incluir) o copia la lista como texto para WhatsApp.
 - **Ordenar y recomendar:** orden por cada aspecto de mi nota; filtro por plataforma en Chile (TMDB o confirmada por mí); «Recomendados» = no vistos con plataforma en Chile y nota AniList ≥ 75%, primero los parecidos (2+ categorías específicas) a uno que califiqué con 8 o más. Sin IA.
-- **Novedades diarias sin IA:** `scripts/diario.sh` corre a las 10:00 (launchd) y suma estrenos con hype según números de AniList (seguidores, nota, nueva temporada de algo del catálogo, manga muy leído). Los domingos refresca todo. La IA no decide qué entra para no inventar; queda como opción traducir sinopsis.
+- **Novedades una vez al mes** (cambio del 14-12-2026, antes era diario): `scripts/mensual.sh` corre el día 1 a las 10:00 (launchd `cl.gustavo.amimodo-mensual`): refresca catálogo y TMDB, suma estrenos con hype según números de AniList (seguidores, nota, nueva temporada de algo del catálogo, manga muy leído) y publica. La IA no decide qué entra, para no inventar: **Gemini Hydrogen** solo traduce al español las sinopsis de las novedades (marcadas como traducción automática; registro en la bitácora).
 - Esquema: `datos/ESQUEMA.md`.
 
 ## Estado
@@ -54,3 +54,4 @@ Siguiente: decidir plataformas en Chile y la actualización automática (etapa 6
 13-12-2026: desglose de lo visto por temporada.
 14-12-2026: sincronización con Supabase, ícono y manifiesto. Sección «Amimodo» en la barra lateral de Claude Code.
 14-12-2026: publicada en https://gustavo-legal-tech.github.io/amimodo/ con copia pública del código.
+14-12-2026: revisión de novedades pasa de diaria a mensual; Gemini Hydrogen traduce sus sinopsis.

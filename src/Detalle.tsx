@@ -191,7 +191,13 @@ export function Detalle(props: {
           </p>
         </section>
 
-        {s.sinopsisEn && (
+        {props.novedad?.sinopsisEs && (
+          <section>
+            <h4>Sinopsis <small>(traducción automática: {props.novedad.traduccion})</small></h4>
+            <p className="sinopsis">{props.novedad.sinopsisEs}</p>
+          </section>
+        )}
+        {s.sinopsisEn && !props.novedad?.sinopsisEs && (
           <section>
             <h4>Sinopsis <small>(en inglés, de AniList)</small></h4>
             <p className="sinopsis">{s.sinopsisEn}</p>
