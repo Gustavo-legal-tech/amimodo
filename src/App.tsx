@@ -193,7 +193,7 @@ export default function App() {
   }
 
   const archivo = useRef<HTMLInputElement>(null);
-  const filtrosActivos = [filtro !== "todos", !!categoria, !!notaMin, !!plataforma, orden !== "popularidad"].filter(Boolean).length;
+  const filtrosActivos = [filtro !== "todos", !!categoria, !!notaMin, !!plataforma].filter(Boolean).length;
   const chip = (f: Filtro, texto: string, clase: string) => (
     <button key={f} className={"contador " + clase + (filtro === f ? " activo" : "")} onClick={() => setFiltro(filtro === f ? "todos" : f)}>
       {texto}: <b>{cuenta[f] ?? 0}</b>
@@ -223,6 +223,9 @@ export default function App() {
         </p>
         <div className="buscar-fila">
           <input type="search" placeholder="Buscar (inglés, japonés o español)…" value={texto} onChange={(e) => setTexto(e.target.value)} />
+          <select className="orden" value={orden} onChange={(e) => setOrden(e.target.value as Orden)} aria-label="Ordenar por" title="Ordenar por">
+            {ORDENES.map(([v, t]) => <option key={v} value={v}>⇅ {t}</option>)}
+          </select>
           <button className={"boton-filtros" + (panelAbierto ? " activo" : "")} onClick={() => setPanelAbierto(!panelAbierto)}>
             ☰ Filtros{filtrosActivos ? ` (${filtrosActivos})` : ""}
           </button>
@@ -251,9 +254,6 @@ export default function App() {
           <select value={plataforma} onChange={(e) => setPlataforma(e.target.value)} aria-label="Plataforma en Chile">
             <option value="">Cualquier plataforma</option>
             {PLATAFORMAS_CHILE.filter((p) => p !== "Otra").map((p) => <option key={p} value={normalizar(p)}>En {p}</option>)}
-          </select>
-          <select value={orden} onChange={(e) => setOrden(e.target.value as Orden)} aria-label="Orden">
-            {ORDENES.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
           </select>
         </div>
         <p className="info">

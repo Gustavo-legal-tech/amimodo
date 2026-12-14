@@ -18,6 +18,7 @@ h1 { margin: 0; font-size: 1.3rem; }
 .acciones-top .boton-agregar { margin-left: 0; }
 .buscar-fila { display: flex; gap: 8px; margin-bottom: 8px; }
 .buscar-fila input { flex: 1; background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 7px 10px; }
+.buscar-fila .orden { background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 7px 8px; }
 .boton-filtros { display: none; background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 10px; white-space: nowrap; }
 .boton-filtros.activo { border-color: #7d6fd6; }
 .contadores { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
@@ -90,6 +91,9 @@ h1 { margin: 0; font-size: 1.3rem; }
   .buscar-fila { margin-bottom: 0; }
   .buscar-fila input { font-size: 16px; padding: 6px 8px; } /* 16px evita el zoom automático de iPhone */
   .boton-filtros { display: block; }
+  .buscar-fila { gap: 6px; }
+  .buscar-fila input { min-width: 0; }
+  .buscar-fila .orden { font-size: 14px; padding: 6px 4px; max-width: 120px; }
   /* filtros escondidos hasta tocar «Filtros» */
   .panel { display: none; padding-top: 8px; }
   .panel.abierto { display: block; }
